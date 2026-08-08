@@ -61,12 +61,12 @@
 
 @media (min-width: 768px) {
   .login-left-side {
-    padding: 4rem;
+    padding: 3rem 4rem;
   }
 }
 
 .login-brand-anchor {
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .login-brand-title {
@@ -108,14 +108,14 @@
 
 .login-subtitle {
   color: #434654;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   margin-top: 0;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .login-input-group {
@@ -295,7 +295,7 @@
 }
 
 .login-divider {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -319,7 +319,7 @@
 }
 
 .login-register-text {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   text-align: center;
   color: #434654;
   font-family: 'Inter', sans-serif;
@@ -339,7 +339,8 @@
 }
 
 .login-status-footer {
-  margin-top: 3rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
   display: flex;
   gap: 1.5rem;
   color: #737685;

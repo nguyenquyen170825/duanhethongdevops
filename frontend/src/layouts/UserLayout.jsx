@@ -10,10 +10,9 @@ const UserLayout = () => {
       <Sidebar />
       <div className="user-layout-main">
         <Topbar />
-        <div className="user-layout-content">
-          {/* Outlet là nơi nội dung các trang khác nhau sẽ hiển thị */}
+        <main className="user-layout-content">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   );

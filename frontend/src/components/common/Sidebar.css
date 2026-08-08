@@ -1,93 +1,147 @@
 .sidebar {
-  width: 260px;
-  background-color: #263249;
-  color: #a4b1cd;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    z-index: 40;
+    background-color: var(--color-inverse-surface);
+    width: var(--spacing-sidebar-width);
+    transition: all 0.3s;
 }
 
 .sidebar-header {
-  padding: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    margin-bottom: 2rem;
 }
 
-.sidebar-header h2 {
-  color: white;
-  margin: 0 0 4px 0;
-  font-size: 1.2rem;
-  font-weight: 600;
+.sidebar-title {
+    font-family: var(--font-headline-sm);
+    font-size: var(--font-size-headline-sm);
+    font-weight: bold;
+    color: var(--color-surface);
 }
 
-.sidebar-header p {
-  margin: 0;
-  font-size: 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
-  opacity: 0.7;
+.sidebar-subtitle {
+    font-family: var(--font-label-sm);
+    font-size: var(--font-size-label-sm);
+    color: rgba(215, 227, 251, 0.6); /* surface-variant 60% */
 }
 
 .sidebar-nav {
-  flex: 1;
-  padding: 16px 0;
-  overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    overflow-y: auto;
 }
 
-.nav-item {
-  display: flex;
-  align-items: center;
-  padding: 12px 24px;
-  cursor: pointer;
-  transition: all 0.2s;
-  gap: 16px;
-  font-size: 0.9rem;
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: rgba(215, 227, 251, 0.7); /* surface-variant 70% */
+    transition: all 0.2s;
+    cursor: pointer;
+    border-left: 4px solid transparent;
 }
 
-.nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: white;
+.sidebar-nav-item:hover {
+    color: var(--color-surface-variant);
+    background-color: rgba(67, 70, 84, 0.2); /* on-surface-variant 20% */
 }
 
-.nav-item.active {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
-  border-left: 3px solid #3b82f6;
+.sidebar-nav-item.active {
+    color: var(--color-primary-fixed-dim);
+    background-color: var(--color-on-tertiary-fixed-variant);
+    border-left-color: var(--color-primary-fixed-dim);
+}
+
+.sidebar-nav-item:active {
+    transform: scale(0.95);
+}
+
+.sidebar-nav-item .nav-text {
+    font-family: var(--font-label-md);
+    font-size: var(--font-size-label-md);
+}
+
+.sidebar-nav-item:hover .material-symbols-outlined:not(.sidebar-active) {
+    font-variation-settings: 'FILL' 1;
 }
 
 .sidebar-footer {
-  padding: 16px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: rgba(0, 0, 0, 0.1);
+    margin-top: auto;
+    padding: 1rem 1rem 0;
+    border-top: 1px solid rgba(215, 227, 251, 0.1);
 }
 
-.user-avatar-text {
-  width: 32px;
-  height: 32px;
-  background-color: #1e40af;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: bold;
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem;
+    background-color: rgba(215, 227, 251, 0.1); /* surface-container-highest 10% */
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar-user:hover {
+    background-color: rgba(215, 227, 251, 0.2);
+}
+
+.user-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.25rem;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-primary);
+    font-weight: bold;
+    font-size: 0.75rem;
 }
 
 .user-info {
-  display: flex;
-  flex-direction: column;
+    overflow: hidden;
 }
 
 .user-name {
-  color: white;
-  font-size: 0.85rem;
-  font-weight: 500;
+    font-family: var(--font-label-md);
+    font-size: var(--font-size-label-md);
+    color: var(--color-surface);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .user-role {
-  font-size: 0.7rem;
-  font-family: 'JetBrains Mono', monospace;
-  margin-top: 2px;
+    font-size: 10px;
+    color: rgba(215, 227, 251, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Scrollbar customization */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
 }
