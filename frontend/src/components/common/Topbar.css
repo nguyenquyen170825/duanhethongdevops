@@ -1,88 +1,229 @@
 .topbar {
-  height: 64px;
-  background-color: white;
-  border-bottom: 1px solid #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: var(--spacing-margin-desktop);
+    padding-right: var(--spacing-margin-desktop);
+    height: 4rem; /* 16 in tailwind is 4rem */
+    width: calc(100% - var(--spacing-sidebar-width));
+    margin-left: var(--spacing-sidebar-width);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-outline-variant);
 }
 
-.topbar-search {
-  display: flex;
-  align-items: center;
-  background-color: #f8fafc;
-  padding: 8px 16px;
-  border-radius: 6px;
-  width: 300px;
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 100%;
+}
+
+.search-container {
+    position: relative;
+    width: 20rem; /* w-80 is 20rem */
 }
 
 .search-icon {
-  color: #94a3b8;
-  font-size: 1.2rem;
-  margin-right: 8px;
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-outline);
+    font-size: 1.125rem;
 }
 
-.topbar-search input {
-  border: none;
-  background: transparent;
-  outline: none;
-  width: 100%;
-  font-size: 0.9rem;
-  color: #334155;
+.search-input {
+    width: 100%;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
+    background-color: var(--color-surface-container-low);
+    border: none;
+    border-radius: 0.25rem;
+    font-family: var(--font-body-md);
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface);
+    transition: all 0.2s;
+    outline: none;
 }
 
-.topbar-tabs {
-  display: flex;
-  height: 100%;
+.search-input:focus {
+    box-shadow: 0 0 0 2px rgba(0, 61, 155, 0.2); /* primary 20% */
 }
 
-.tab {
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  color: #64748b;
-  font-weight: 500;
-  font-size: 0.95rem;
-  border-bottom: 2px solid transparent;
+.topbar-nav {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
 }
 
-.tab.active {
-  color: #0f172a;
-  border-bottom-color: #2563eb;
+@media (min-width: 768px) {
+    .topbar-nav {
+        display: flex;
+    }
 }
 
-.tab:hover:not(.active) {
-  color: #334155;
+.topbar-nav-link {
+    font-family: var(--font-body-md);
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    transition: background-color 0.2s;
 }
 
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.topbar-nav-link:hover {
+    background-color: var(--color-surface-container-low);
 }
 
-.icon-btn {
-  color: #64748b;
-  cursor: pointer;
-  font-size: 1.4rem;
+.topbar-nav-link.active {
+    color: var(--color-primary);
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-primary);
 }
 
-.icon-btn:hover {
-  color: #0f172a;
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
-.profile-pic {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  overflow: hidden;
-  cursor: pointer;
+.settings-container {
+    position: relative;
 }
 
-.profile-pic img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.settings-dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    width: 12rem;
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    z-index: 60;
+    overflow: hidden;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-surface-container-low);
+    border-bottom: 1px solid var(--color-outline-variant);
+    font-family: var(--font-label-md);
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface);
+    font-weight: bold;
+}
+
+.dropdown-header .material-symbols-outlined {
+    font-size: 1.125rem;
+    color: var(--color-on-surface-variant);
+}
+
+.dropdown-options {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-item {
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body-md);
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--color-surface-container-highest);
+}
+
+.dropdown-item.active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-fixed);
+    font-weight: bold;
+}
+
+.topbar-action-btn {
+    color: var(--color-on-surface-variant);
+    padding: 0.5rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topbar-action-btn:hover {
+    background-color: var(--color-surface-container-low);
+}
+
+.user-profile-img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-outline-variant);
+    object-fit: cover;
+}
+
+.user-profile-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.875rem;
+    cursor: pointer;
+    border: 1px solid var(--color-outline-variant);
+}
+
+.topbar-login-btn {
+    padding: 0.5rem 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: 9999px;
+    font-family: var(--font-label-md);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.topbar-login-btn:hover {
+    opacity: 0.9;
+}
+
+.topbar-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--color-surface-container-high);
+    color: var(--color-error);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 0.25rem;
+    font-family: var(--font-label-md);
+    font-size: var(--font-size-label-md);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.topbar-logout-btn:hover {
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
 }
