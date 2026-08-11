@@ -17,6 +17,7 @@ const Sidebar = () => {
         return (parts[0].slice(0, 2)).toUpperCase();
     }
     return (
+        // test commit
         <aside className="sidebar">
             <div className="sidebar-header">
                 <h1 className="sidebar-title">DevOps Cloud</h1>
